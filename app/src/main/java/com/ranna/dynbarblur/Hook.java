@@ -61,7 +61,7 @@ public class Hook implements IXposedHookLoadPackage {
     }
 
     private void apply(final View t) {
-        Object vri = t.getViewRootImpl();
+        Object vri = XposedHelpers.callMethod(t, "getViewRootImpl");
         if (vri == null) return;
         float orig = 0f;
         Drawable old = t.getBackground();
